@@ -1,0 +1,26 @@
+<h2>Componente Hijo — Consumo API (jsonplaceholder)</h2>
+
+<section>
+  <div style="margin-bottom:8px">
+    <button (click)="selectUser(1)">Filtrar userId = 1</button>
+    <button (click)="selectUser(2)">Filtrar userId = 2</button>
+    <button (click)="selectUser(3)">Filtrar userId = 3</button>
+    <button (click)="clear()">Limpiar filtro</button>
+  </div>
+
+  <p>Filtrando por userId: <strong>{{ userId() ?? 'ninguno' }}</strong></p>
+  <p>Posts totales (sin filtrar): <strong>{{ posts().length }}</strong></p>
+
+  @if (posts().length === 0) {
+    <p>Cargando posts…</p>
+  } @else {
+    @for (p of filteredPosts(); track p.id) {
+      <article style="border-bottom:1px solid #ddd; padding:8px 0;">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.body }}</p>
+        <small>userId: {{ p.userId }} — id: {{ p.id }}</small>
+      </article>
+    }
+  }
+</section>
+<p>componente-hijo works!</p>
